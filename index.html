@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luhui Wang (ivyariel) - Homepage</title>
+  <meta name="description" content="Luhui Wang, Robot Engineering undergraduate at Hohai University. Projects and research in robotics, embedded control, computer vision, and numerical optimization.">
 
   <!-- ===== 外部依赖（全部走 CDN，无需下载） ===== -->
   <link rel="stylesheet" href="https://unpkg.com/bulma@0.7.5/css/bulma.min.css" />
@@ -19,7 +20,7 @@
     .menu-list a.is-active { background-color: #4a4a4a; color: #fff; font-weight: 600; }
     .details h3 { font-weight: 600; font-size: 1em; color: #000; }
     .sticky { position: sticky; top: 30px; }
-    .social { padding-bottom: 2em; padding-top: 0em; font-size: 1em; }
+    .social { display: flex; align-items: center; gap: 32px; padding-bottom: 2em; padding-top: 0em; font-size: 1em; }
     .sidebar { padding-bottom: 2em; padding-top: 1em; font-size: 1em; }
     img.img-logo { height: auto; width: 11em; }
     .column.is-3 { margin: auto; }
@@ -45,9 +46,34 @@
 
     /* ---- 新增：让 footer 居中好看 ---- */
     footer { text-align: center; padding: 2rem 0; color: #999; font-size: 0.9rem; }
+
+    html { scroll-behavior: smooth; }
+    .right-panel { min-width: 0; }
+    .right-panel section { margin-bottom: 2.5rem; }
+    .right-panel h2 { scroll-margin-top: 24px; }
+    .content h3.entry-title { margin-top: 0 !important; margin-bottom: .6rem !important; font-size: 1.15rem; line-height: 1.5; }
+    .portfolio-entry { margin-top: 1.5rem; margin-bottom: 2rem; }
+    .entry-meta { color: #666; font-size: .9rem; }
+    .achievement { color: #70502b; font-size: .9rem; line-height: 1.6; }
+    .content figure.project-figure { display: block; width: 100%; margin: 0 auto 1rem !important; }
+    .project-figure img { display: block; width: 100%; height: auto; border-radius: 3px; }
+    .project-figure figcaption { color: #666; font-size: .875rem; line-height: 1.5; margin-top: .6rem; font-style: normal; }
+    .resource-links a { margin-right: .75rem; }
+    details { margin-top: 1rem; border-top: 1px solid #e8e8e8; padding-top: .7rem; }
+    summary { cursor: pointer; color: #3273dc; font-weight: 600; }
+    details[open] summary { margin-bottom: 1rem; }
+    details .project-figure { max-width: 560px; }
+    #sidebar { width: 100%; }
+    .social a:focus-visible, .menu-list a:focus-visible, summary:focus-visible { outline: 2px solid #3273dc; outline-offset: 3px; }
+    @media (min-width: 769px) { .column.is-2_5 > .sticky { max-height: calc(100vh - 60px); overflow-y: auto; scrollbar-width: thin; } #sidebar { position: static; } }
+    @media (max-width: 768px) { .portfolio-entry .column.is-4 { max-width: 420px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .content figure.project-figure.misc-photo { max-width: 220px; }
+    .misc-photo a { display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px; }
+    .project-figure.misc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
   </style>
 
-  <script src="https://code.jquery.com/jquery-3.1.1.min.js" crossorigin="anonymous"></script>
+
 </head>
 
 
@@ -69,23 +95,20 @@
             <div class="content">
               <h2 style="margin-top: 1em">Luhui Wang</h2>
               <p>
-                <b>Senior Student</b><br>
+                <b>Robot Engineering Undergraduate</b><br>
                 @ Hohai University<br>
                 Nanjing, China<br>
-                2361910203@hhu.edu.cn
+                arielwang1211@163.com
               </p>
             </div>
 
             <!-- 社交图标链接（改成你自己的） -->
             <div class="social">
-              <a href="mailto:your.email@example.com" target="_blank">
+              <a href="mailto:arielwang1211@163.com" aria-label="Email Luhui Wang">
                 <span class="fa-regular fa-envelope fa-2x" style="color:#4a4a4a;"></span>
               </a>
-              <a href="https://github.com/ivyariel" target="_blank">
-                <span class="fab fa-github fa-2x" style="color:#4a4a4a; margin-left:15px;"></span>
-              </a>
-              <a href="https://www.linkedin.com/in/your-linkedin" target="_blank">
-                <span class="fab fa-linkedin fa-2x" style="color:#4a4a4a; margin-left:15px;"></span>
+              <a href="https://github.com/ivyariel" target="_blank" rel="noopener" aria-label="Luhui Wang on GitHub">
+                <span class="fab fa-github fa-2x" style="color:#4a4a4a;"></span>
               </a>
             </div>
 
@@ -94,10 +117,11 @@
               <p class="menu-label"><b>Quick Links</b></p>
               <ul class="menu-list">
                 <li><a href="#About">About Me</a></li>
-                <li><a href="#Research">Research</a></li>
                 <li><a href="#Publications">Publications</a></li>
                 <li><a href="#Projects">Projects</a></li>
-                <li><a href="#Experience">Experience</a></li>
+                <li><a href="#Research">Research</a></li>
+                <li><a href="#AcademicProjects">Academic Projects</a></li>
+                <li><a href="#Experience">Internships</a></li>
                 <li><a href="#Misc">Misc.</a></li>
               </ul>
             </div>
@@ -109,262 +133,291 @@
         <div class="column right-panel">
             <div class="content">
 
-                <!-- ===== About Me ===== -->
-                <h2 id="About">About Me</h2>
-                <p>
-                    Write a short intro about yourself. For example:
-                    I'm a Computer Science student at XX University, graduating in 2027.
-                    I'm passionate about AI, HCI, and building systems that make people's lives easier.
-                </p>
-                <p>
-                    <strong>Coursework: </strong>
-                    Linear Algebra <strong>|</strong>
-                    Algorithms <strong>|</strong>
-                    Artificial Intelligence <strong>|</strong>
-                    Machine Learning <strong>|</strong>
-                    Software Engineering <strong>|</strong>
-                    Reinforcement Learning
-                </p>
-                <br>
 
-                <!-- ===== Research ===== -->
-                <h2 id="Research">Research</h2>
-                <p>
-                    I'm currently exploring my research interests in areas such as
-                    <strong>AI, HCI, and Human-Robot Interaction</strong>.
-                </p>
+                <section aria-labelledby="About">
+                  <h2 id="About">About Me</h2>
+                  <p>I am a final-year undergraduate student in <strong>Robot Engineering at Hohai University</strong>, expecting to graduate in June 2027. My interests lie in <strong>control systems, embedded systems development, and deep learning</strong>.</p>
+                  <p>Through research, course projects, and industry internships, I have gained experience in embedded control, computer vision, numerical optimization, and software development. I enjoy bringing together sensing, control, and software to develop and test intelligent systems for real-world applications.</p>
+                  <p><strong>Core Courses:</strong> Electric Technology B (95); Robotic Engineering Mechanics (95); Fieldbus Techniques (94); Bionic Robot Technology (93); Fundamentals of Robot Techniques (92); Computational Method (90); Artificial Intelligence Techniques (90); Robot Vision Techniques (88); Electrical Control &amp; PLC (88); Human-Computer Interaction (88).</p>
+                  <p><strong>Tools:</strong> C, C#, Python, STM32, Keil5, YOLO, HALCON, OpenMV, SolidWorks, and MATLAB.</p>
+                </section>
 
-                <!-- 研究项目示例 1 -->
-                <ul>
-                    <li>
-                        <strong>Your Research Project Title</strong>:<br>
-                        <i>[Submitted at: <b>Conference/Journal Name</b>]</i><br>
-                        <i>[Time Period] -- Under Review</i><br>
-                        <a href="https://arxiv.org/abs/xxxx.xxxxx" target="_blank">[Paper Arxiv link]</a>
-                    </li>
-                </ul>
-                <article class="columns">
-                    <div class="column is-5">
-                        <figure class="image">
-                            <img src="images/research1.png" alt="Research Image">
-                        </figure>
-                    </div>
+                <section aria-labelledby="Publications">
+                  <h2 id="Publications">Publications</h2>
+                  <article class="columns portfolio-entry">
+                    <div class="column is-4"><figure class="project-figure"><a href="images/nurbs-fitting.png" target="_blank" rel="noopener"><img src="images/nurbs-fitting.png" alt="Optimized NURBS curve fitted to the dolphin contour" loading="lazy"></a><figcaption>Dolphin contour fitting, from the paper.</figcaption></figure></div>
                     <div class="column">
-                        <div class="content">
-                            <ul>
-                                <li><strong>Key contribution 1</strong> — describe what you built or discovered.</li>
-                                <li><strong>Key contribution 2</strong> — describe the impact or metrics.</li>
-                                <li><strong>Key contribution 3</strong> — mention tools or frameworks used.</li>
-                            </ul>
-                        </div>
+                      <h3 class="entry-title">Non-uniform Rational B-Spline Curve Fitting via Hybrid Particle Swarm Optimization and Sequential Quadratic Programming Algorithm Solving Optimal Control Points and Weights</h3>
+                      <p>Pinrui Qian and <strong>Luhui Wang</strong><br><em>ICIC 2026, Lecture Notes in Computer Science, vol. 16647, pp. 379&ndash;391. Proceedings publication year: 2027.</em></p>
+                      <p class="resource-links"><a href="files/nurbs-pso-sqp.pdf" target="_blank" rel="noopener">[PDF]</a> <a href="https://doi.org/10.1007/978-981-92-3397-7_32" target="_blank" rel="noopener">[DOI]</a></p>
+                      <p>We combine least-squares initialization, particle swarm optimization (PSO), and sequential quadratic programming (SQP) to jointly optimize NURBS control points and weights. The objective balances fitting error with curve smoothness for geometric reconstruction in CNC machining.</p>
+                      <p><strong>My contribution:</strong> I contributed to the hybrid optimization framework, the accuracy&ndash;smoothness objective, and experiments on dolphin and butterfly contours.</p>
+                      <details><summary>Method and experimental results</summary>
+                        <p>Least squares supplies an initial estimate, PSO explores the parameter space globally, and SQP refines the solution locally. The experiments compare the hybrid method with least squares and conventional PSO.</p>
+                        <p>On the dolphin contour, the average fitting error is <strong>0.00708 mm</strong>: 59.1% lower than least squares and 42.9% lower than PSO. Bending energy, used as the smoothness metric, is reduced by 89.5% and 81.5%, respectively. The butterfly contour also shows lower fitting error and bending energy than both baselines.</p>
+                      </details>
                     </div>
-                </article>
-                <br>
+                  </article>
+                </section>
 
-                <!-- ===== Publications ===== -->
-                <h2 id="Publications">Publications</h2>
-                <br>
-
-                <article class="columns">
+                <section aria-labelledby="Projects">
+                  <h2 id="Projects">Projects</h2>
+                  <article class="columns portfolio-entry">
                     <div class="column is-4">
-                        <figure class="image">
-                            <img src="images/paper1.png" alt="Paper Figure">
-                        </figure>
+                      <figure class="project-figure"><a href="images/bionic-butterfly.jpg" target="_blank" rel="noopener"><img src="images/bionic-butterfly.jpg" alt="CAD model of the dual-motor bionic butterfly" loading="lazy"></a><figcaption>Bionic butterfly mechanical design.</figcaption></figure>
+                      <figure class="project-figure">
+                        <video muted controls playsinline preload="metadata" aria-label="Bionic butterfly demonstration" style="display: block; width: 100%; height: auto; border-radius: 3px;">
+                          <source src="videos/bionic-butterfly-demo.mp4" type="video/mp4">
+                          Your browser does not support embedded video. <a href="videos/bionic-butterfly-demo.mp4">Watch the bionic butterfly demonstration.</a>
+                        </video>
+                        <figcaption>Bionic butterfly demonstration.</figcaption>
+                      </figure>
                     </div>
                     <div class="column">
-                        <div class="content">
-                            <p>
-                                <b>Paper Title Here</b><br>
-                                Author A, Author B, <strong>Your Name</strong>, Author C.<br>
-                                <i>Published at XX Conference 2026</i><br>
-                                <a href="https://arxiv.org/abs/xxxx.xxxxx" target="_blank">[PDF]</a>
-                                <a href="https://github.com/ivyariel" target="_blank">[Code]</a>
-                            </p>
-                        </div>
+                      <h3 class="entry-title">Spirit Wing: A Bionic Butterfly with a Dual-Motor Flexible Wing Mechanism</h3>
+                      <p class="entry-meta">Core Member &middot; April &ndash; August 2026</p><p class="entry-meta project-skills"><strong>Skills:</strong> C, STM32, Keil5, PID Control, 3D Printing</p>
+                      <p class="achievement">National First Prize and Jiangsu Provincial First Prize<br>12th National College Student Mechanical Innovation Design Competition</p>
+                      <p>A lightweight flapping-wing robot that couples mechanical design with feedback control. Two motors drive the forewings directly, while flexible lines transmit motion to the hindwings, reducing the need for rigid transmission linkages.</p>
+                      <ul>
+                        <li><strong>Embedded control:</strong> Programmed STM32G0 in C using Keil5 to control wing-flapping amplitude and frequency.</li>
+                        <li><strong>Mechanical development:</strong> Designed the mechanical structure, produced PLA connectors through 3D printing, and built the carbon-fiber wing framework.</li>
+                        <li><strong>Feedback and tuning:</strong> Installed magnetic encoders and implemented and tuned PID control to improve symmetry and frequency stability during wing motion.</li>
+                      </ul>
+                      <details><summary>Wing mechanism and control strategy</summary>
+                        <p>The forewing and hindwing are flexibly coupled to allow coordinated motion with a phase difference. In the control design, changing flapping frequency adjusts lift, while changing the left and right stroke-plane positions provides steering. Magnetic encoder feedback supports motor-position control, and an ELRS radio link carries remote commands.</p>
+                        <p>The design combines a carbon-fiber framework, thin PET wing membranes, and printed connectors to keep the structure lightweight.</p>
+                      </details>
                     </div>
-                </article>
-                <br>
+                  </article>
 
-                <!-- ===== Projects ===== -->
-                <h2 id="Projects">Projects</h2>
-
-                <!-- 项目 1 -->
-                <article class="columns">
-                    <div class="column is-3">
-                        <figure class="image">
-                            <img src="images/project1.png" alt="Project 1">
-                        </figure>
+                  <article class="columns portfolio-entry">
+                    <div class="column is-4">
+                      <figure class="project-figure"><a href="images/robotic-arm.jpg" target="_blank" rel="noopener"><img src="images/robotic-arm.jpg" alt="Final design of the assembled robotic arm with its gripper" loading="lazy"></a><figcaption>Final robotic arm design.</figcaption></figure>
+                      <figure class="project-figure">
+                        <video muted controls playsinline preload="metadata" aria-label="Demonstration of an earlier robotic arm prototype" style="display: block; width: 100%; height: auto; border-radius: 3px;">
+                          <source src="videos/robotic-arm-early-prototype.mp4" type="video/mp4">
+                          Your browser does not support embedded video. <a href="videos/robotic-arm-early-prototype.mp4">Watch the prototype demonstration.</a>
+                        </video>
+                        <figcaption>Early prototype demonstration. The video shows an earlier version of the robotic arm; the photo above shows its final design.</figcaption>
+                      </figure>
                     </div>
                     <div class="column">
-                        <div class="content">
-                            <p>
-                                <b>Project Name 1</b><br>
-                                <a href="https://github.com/ivyariel" target="_blank">[source code]</a>
-                            </p>
-                            <ul>
-                                <li>Bullet point describing what the project does.</li>
-                                <li>Bullet point about the tech stack.</li>
-                                <li>Bullet point about the result or impact.</li>
-                            </ul>
-                        </div>
+                      <h3 class="entry-title">Vision-Guided Robotic Arm for Obstacle-Crossing Transport</h3>
+                      <p class="entry-meta">Team Leader &middot; April &ndash; December 2025</p><p class="entry-meta project-skills"><strong>Skills:</strong> C, STM32, OpenMV, UART, SolidWorks</p>
+                      <p class="resource-links"><a href="https://github.com/ivyariel/openmv-stm32-color-sorting-arm" target="_blank" rel="noopener">[Source code on GitHub]</a></p>
+                      <p class="achievement">National Second Prize and Provincial Second Prize<br>7th Global Campus Artificial Intelligence Algorithm Elite Competition</p>
+                      <p>A robotic manipulation system designed to recognize colored carriers, grasp and transport them across a <strong>120 mm barrier</strong>, and place them in matching target areas. The team combined a lightweight printed arm, a parallel-link mechanism, servo actuation, and OpenMV color recognition.</p>
+                      <ul>
+                        <li><strong>Assembly and integration:</strong> Assembled the arm and coordinated mechanical, actuation, and sensing components during system debugging.</li>
+                        <li><strong>Simulation and mechanics:</strong> Performed simulation and mechanical analysis to assess structural feasibility before physical testing.</li>
+                        <li><strong>OpenMV vision:</strong> Integrated OpenMV-based color recognition with STM32 control via UART to trigger predefined pick-and-place sequences for different colors.</li>
+                      </ul>
+                      <details><summary>Mechanical design and validation</summary>
+                        <p>The arm uses three positioning joints plus a gripper. Coupled four-bar linkages keep the gripper approximately level during lifting, while the curved main arm provides clearance over the barrier. The team used SolidWorks and Altair Inspire for design, topology optimization, and static analysis.</p>
+                        <p>Topology optimization reduced the mass of a key structural component by <strong>43.4%</strong>. The final robotic arm weighs <strong>438 g, excluding the base</strong>, and can lift a <strong>1,500 g payload</strong>.</p>
+                        <figure class="project-figure"><a href="images/arm-simulation.jpg" target="_blank" rel="noopener"><img src="images/arm-simulation.jpg" alt="Static structural simulation of the robotic arm" loading="lazy"></a><figcaption>Static analysis of an optimized arm component.</figcaption></figure>
+                      </details>
                     </div>
-                </article>
+                  </article>
 
-                <!-- 项目 2 -->
-                <article class="columns">
-                    <div class="column is-3">
-                        <figure class="image">
-                            <img src="images/project2.png" alt="Project 2">
-                        </figure>
+                  <article class="columns portfolio-entry">
+                    <div class="column is-4"><figure class="project-figure"><a href="images/smart-wardrobe.jpg" target="_blank" rel="noopener"><img src="images/smart-wardrobe.jpg" alt="Rendering of the integrated smart wardrobe" loading="lazy"></a><figcaption>Wardrobe design rendering.</figcaption></figure>
+                      <figure class="project-figure"><a href="images/wardrobe-app-english.png" target="_blank" rel="noopener"><img src="images/wardrobe-app-english.png" alt="Smart wardrobe app screens for garment selection and environmental monitoring" loading="lazy"></a><figcaption>App interface design.</figcaption></figure>
                     </div>
                     <div class="column">
-                        <div class="content">
-                            <p>
-                                <b>Project Name 2</b><br>
-                                <a href="https://github.com/ivyariel" target="_blank">[source code]</a>
-                            </p>
-                            <ul>
-                                <li>Bullet point describing what the project does.</li>
-                                <li>Bullet point about the methodology.</li>
-                                <li>Bullet point about what you learned.</li>
-                            </ul>
-                        </div>
+                      <h3 class="entry-title">Smart Wardrobe with Integrated Clothing Retrieval and Ironing</h3>
+                      <p class="entry-meta">Team Leader &middot; April &ndash; August 2025</p><p class="entry-meta project-skills"><strong>Skills:</strong> SolidWorks, STM32, YOLO, System Integration</p>
+                      <p class="achievement">National Third Prize, 8th China University Intelligent Robot Creative Competition<br>Jiangsu Provincial First Prize, 4th Keyou Cup Jiangsu Provincial University Intelligent Robot Creative Competition</p>
+                      <p><strong>Related patent application:</strong> <em>Integrated Smart Wardrobe with Intelligent Ironing Function</em> (under review).</p>
+                      <p>An integrated clothing-management system combining garment recognition, automated retrieval and handling, ironing, and environmental monitoring. The design connects mechanical automation with an app and contactless interaction to make clothing storage and care more convenient.</p>
+                      <ul>
+                        <li><strong>Mechanical design:</strong> Designed the wardrobe structure and internal robotic-arm modules in SolidWorks for clothing retrieval and handling.</li>
+                        <li><strong>Structural evaluation:</strong> Used Motion Study and Simulation to study motion and forces in the grippers and hangers.</li>
+                        <li><strong>System integration:</strong> Integrated clothing recognition, ironing, humidity control, sterilization, voice interaction, and facial-recognition-based access.</li>
+                      </ul>
+                      <details><summary>System workflow</summary>
+                        <p>The design links garment identity and storage position: a user selects an item, the corresponding hanger is presented, and the handling mechanism transfers clothing to the care area. STM32-based temperature and humidity monitoring supports adaptive drying and storage control.</p>
+                        
+                        
+                      </details>
                     </div>
-                </article>
+                  </article>
+                </section>
 
-                <!-- 项目 3 -->
-                <article class="columns">
-                    <div class="column is-3">
-                        <figure class="image">
-                            <img src="images/project3.png" alt="Project 3">
-                        </figure>
+                <section aria-labelledby="Research">
+                  <h2 id="Research">Research</h2>
+                  <article class="columns portfolio-entry">
+                    <div class="column is-4"><figure class="project-figure"><a href="images/particle-instrument.jpg" target="_blank" rel="noopener"><img src="images/particle-instrument.jpg" alt="Prototype of the microfluidic particle analysis instrument" loading="lazy"></a><figcaption>Instrument prototype and internal modules.</figcaption></figure></div>
+                    <div class="column">
+                      <h3 class="entry-title">High-Throughput Particle Separation and Online Image Recognition Instrument</h3>
+                      <p class="entry-meta">Core Member &middot; April 2025 &ndash; April 2026<br>College Students Innovation and Entrepreneurship Training Program, Hohai University</p><p class="entry-meta project-skills"><strong>Skills:</strong> C, Python, STM32, YOLO, HALCON</p>
+                      <p class="achievement">Recognized as an Excellent Provincial Project</p>
+                      <p>This project investigates how to integrate stable microfluidic delivery, particle separation, and online image-based counting in a compact instrument. The platform combines a PDMS microfluidic chip, a custom micropump, STM32 control, and microscopic imaging.</p>
+                      <ul>
+                        <li><strong>Electrical control:</strong> Programmed STM32 in C for motor start/stop, speed regulation, and configurable operating times.</li>
+                        <li><strong>Image analysis:</strong> Applied YOLO-based detection to bright-field images for biological sample classification and coordinate localization.</li>
+                        <li><strong>Tracking and counting:</strong> Used HALCON dynamic tracking and feature matching across frames to reduce repeated counting and background interference in flowing samples.</li>
+                      </ul>
+                      <details><summary>Instrument design and experimental evaluation</summary>
+                        <p>The platform uses air-chamber structures in the microfluidic channel to reduce pumping pulsation. Its control design combines a touchscreen interface, encoder feedback, and PID speed regulation. The enclosure separates the operating, drive, and electronics layers for assembly and maintenance.</p>
+                        
+                        <p>The report evaluates particle counting at four dilution ratios (1:10, 1:20, 1:50, and 1:100). Each condition includes five platform measurements and ten measurements using a commercial Countess 3 FL counter. In these tests, the platform's mean concentrations were closer to the theoretical outlet concentrations, with lower reported standard deviations, than the commercial counter's results.</p>
+                        
+                        <figure class="project-figure"><a href="images/particle-results-english.png" target="_blank" rel="noopener"><img src="images/particle-results-english.png" alt="Comparison of particle counting concentrations and errors over four dilution conditions" loading="lazy"></a><figcaption>Counting results across four sample dilutions.</figcaption></figure>
+                      </details>
+                    </div>
+                  </article>
+                </section>
+
+                <section aria-labelledby="AcademicProjects">
+                  <h2 id="AcademicProjects">Academic Projects</h2>
+                  <article class="columns portfolio-entry">
+                    <div class="column is-4">
+                    <figure class="project-figure" style="max-width: 300px; margin-left: 0 !important;">
+                      <video muted controls playsinline preload="metadata" aria-label="Maze Search Visualizer screen recording" style="display: block; width: 100%; height: auto; border-radius: 3px;">
+                        <source src="videos/maze-search-visualizer-demo.mp4" type="video/mp4">
+                        Your browser does not support embedded video. <a href="videos/maze-search-visualizer-demo.mp4">Watch the Maze Search Visualizer demonstration.</a>
+                      </video>
+                      <figcaption>Maze Search Visualizer demonstration.</figcaption>
+                      <div style="font-size: .875rem; line-height: 1.6; margin-top: 1rem;">
+                        <p><strong>Map key</strong><br>
+                        <span style="color: #087b4b;">Green square:</span> start<br>
+                        <span style="color: #d12b3d;">Bright red square:</span> goal<br>
+                        <span style="color: #8b0000;">Dark red squares:</span> high-cost cells<br>
+                        <span style="color: #087e99;">Cyan dots:</span> visited cells<br>
+                        <span style="color: #a85d00;">Orange dots and lines:</span> final path</p>
+                      </div>
+                    </figure>
                     </div>
                     <div class="column">
-                        <div class="content">
-                            <p>
-                                <b>Project Name 3</b><br>
-                                <a href="https://github.com/ivyariel" target="_blank">[source code]</a>
-                            </p>
-                            <ul>
-                                <li>Bullet point describing what the project does.</li>
-                                <li>Bullet point about tools or frameworks used.</li>
-                                <li>Bullet point about the outcome.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </article>
-                <br>
-                
-                <!-- =====Academic Projects ===== -->
-                <h2 id="Academic Projects">Academic Projects</h2>
+                    <h3 class="entry-title">Maze Search Visualizer: An Interactive Search Algorithm Explorer</h3>
+                    <p class="entry-meta project-skills"><strong>Skills:</strong> Python, Tkinter, Search Algorithms, JSON</p>
+                    <p class="resource-links"><a href="https://github.com/ivyariel/maze-search-visualizer" target="_blank" rel="noopener">[Source code on GitHub]</a></p>
+                    <p>An interactive desktop application for exploring how classic AI search strategies solve configurable mazes. Users select an algorithm, watch the exploration of visited cells, and inspect the resulting path through the maze.</p>
+                    <p><strong>Map rules:</strong> The demonstration uses a 10 &times; 10 maze. Movement is allowed between connected cells in the four cardinal directions; cyan wall segments block passage. Ordinary cells have a cost of <strong>1</strong>, while dark red cells (labeled &ldquo;traps&rdquo; in the application) remain traversable with a higher cost of <strong>7</strong>. The bright red goal is marked separately. This weighted layout lets users compare the routes found by different search strategies.</p>
 
-                <!-- 项目 1 -->
-                <article class="columns">
-                    <div class="column is-3">
-                        <figure class="image">
-                            <img src="images/project1.png" alt="Project 1">
-                        </figure>
+                    <ul>
+                      <li><strong>Five search strategies:</strong> Depth-first search (DFS), breadth-first search (BFS), uniform-cost search (UCS), greedy best-first search, and A* provide examples of uninformed and heuristic search.</li>
+                      <li><strong>Visual feedback:</strong> A Tkinter canvas animates visited cells and highlights the final route, with distinct colors for the start, goal, and high-cost cells. Search output also reports the current path and accumulated cost.</li>
+                      <li><strong>Configurable environments:</strong> JSON files define maze connectivity, cell costs, the initial state, and goal states, allowing different search strategies to be explored on the same problem.</li>
+                      <li><strong>Interactive controls:</strong> Algorithm selection cards, selection-status feedback, and keyboard shortcuts (1&ndash;5 and Enter) make it easy to choose and run a search.</li>
+                    </ul>
+                    <details><summary>Search logic and implementation</summary>
+                      <p>The search code tracks a frontier, visited states, and parent links for reconstructing a route. UCS orders candidate nodes by accumulated cost, greedy best-first search uses the estimated distance to a goal, and A* combines the two. The heuristic implementation computes Euclidean distance to the nearest goal.</p>
+                      <p>The project connects algorithm execution with visual exploration, making differences in traversal order and route selection easier to inspect.</p>
+                    </details>
+                    </div>
+                  </article>
+                  <article class="columns portfolio-entry">
+                    <div class="column is-4">
+                      <figure class="project-figure" style="max-width: 300px; margin-left: 0 !important;">
+                        <video muted controls playsinline preload="metadata" aria-label="Industrial robot color-sorting course project demonstration" style="display: block; width: 100%; height: auto; border-radius: 3px;">
+                          <source src="videos/industrial-robot-color-sorting-demo.mp4" type="video/mp4">
+                          Your browser does not support embedded video. <a href="videos/industrial-robot-color-sorting-demo.mp4">Watch the industrial robot sorting demonstration.</a>
+                        </video>
+                        <figcaption>Industrial robot color-sorting demonstration.</figcaption>
+                      </figure>
                     </div>
                     <div class="column">
-                        <div class="content">
-                            <p>
-                                <b>Project Name 1</b><br>
-                                <a href="https://github.com/ivyariel" target="_blank">[source code]</a>
-                            </p>
-                            <ul>
-                                <li>Bullet point describing what the project does.</li>
-                                <li>Bullet point about the tech stack.</li>
-                                <li>Bullet point about the result or impact.</li>
-                            </ul>
-                        </div>
+                      <h3 class="entry-title">Vision-Guided Color Sorting with an Industrial Robot</h3>
+                      <p class="entry-meta project-skills"><strong>Skills:</strong> Robot Programming, Machine Vision, Coordinate Mapping, Digital I/O</p>
+                      <p>A practical robotics project on using machine vision to identify colored workpieces on a tray and transfer them to designated storage locations. The workflow connects image acquisition and coordinate processing with robot motion, gripper operation, and placement sequencing.</p>
+                      <ul>
+                        <li><strong>Vision-to-motion mapping:</strong> Color recognition returns workpiece image coordinates. Reference offsets and grid spacing convert these coordinates into tray indices, which determine offsets from a taught pickup position.</li>
+                        <li><strong>Robot programming:</strong> Taught approach, pickup, clearance, intermediate, placement, and retreat points define the handling sequence. Position offsets extend the sequence to other tray and storage locations.</li>
+                        <li><strong>Sorting and stacking:</strong> Counters track the handled workpieces and storage indices. Each cycle handles 12 workpieces, stacking three parts at each position in a 2 &times; 2 storage layout.</li>
+                        <li><strong>System coordination:</strong> Wrote controller scripts for image capture and coordinate retrieval, and integrated them with the robot program, using digital outputs and gripper-position inputs to coordinate grasping and release.</li>
+                      </ul>
+                      <details><summary>Coordinate mapping and handling sequence</summary>
+                        <p>The tray uses 70 mm spacing along both axes, while storage positions are separated by 95 mm and 97 mm along the robot base-frame X and Y axes. Image coordinates are converted into discrete row and column indices before physical position offsets are applied.</p>
+                        <p>The sequence starts at an initial pose, initializes variables, and moves to the imaging position. After image acquisition and coordinate retrieval, the robot approaches a workpiece, grips it, passes through clearance and intermediate points, and places it in the target storage position. The stack counter advances after each placement; after three parts, the program advances to the next storage position.</p>
+                      </details>
                     </div>
-                </article>
-
-                <!-- 项目 2 -->
-                <article class="columns">
-                    <div class="column is-3">
-                        <figure class="image">
-                            <img src="images/project2.png" alt="Project 2">
-                        </figure>
-                    </div>
-                    <div class="column">
-                        <div class="content">
-                            <p>
-                                <b>Project Name 2</b><br>
-                                <a href="https://github.com/ivyariel" target="_blank">[source code]</a>
-                            </p>
-                            <ul>
-                                <li>Bullet point describing what the project does.</li>
-                                <li>Bullet point about the methodology.</li>
-                                <li>Bullet point about what you learned.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ===== Experience ===== -->
-                <h2 id="Experience">Experience</h2>
-                <ul>
-                    <li>
-                        <strong>Your Company / Lab Name</strong>
-                        <ul>
-                            <li>[Start -- End] <strong>Your Role</strong></li>
-                            <ul>
-                                <li>Responsibility or achievement 1.</li>
-                                <li>Responsibility or achievement 2.</li>
-                                <li>Responsibility or achievement 3.</li>
-                            </ul>
-                        </ul>
-                    </li>
-                    <li>
-                        <strong>Another Company / Lab</strong>
-                        <ul>
-                            <li>[Start -- End] <strong>Your Role</strong></li>
-                            <ul>
-                                <li>Responsibility or achievement 1.</li>
-                                <li>Responsibility or achievement 2.</li>
-                            </ul>
-                        </ul>
-                    </li>
-                </ul>
-                <br>
-
-                <!-- ===== Misc. ===== -->
-                <h2 id="Misc">Misc.</h2>
-                <p>
-                    Outside of work and research, I enjoy [hobby 1]🎯, [hobby 2]🎮, and [hobby 3]📚.
-                    Sometimes when inspiration strikes, I also love to try implementing my ideas.
-                </p>
-
-                <article class="columns">
-                    <div class="column is-3">
-                        <figure class="image">
-                            <img src="images/hobby.jpg" alt="Hobby">
-                        </figure>
+                  </article>
+                  <article class="columns portfolio-entry">
+                    <div class="column is-4">
+                      <figure class="project-figure" style="max-width: 300px; margin-left: 0 !important;">
+                        <a href="images/ros-slam-mapping.jpg" target="_blank" rel="noopener"><img src="images/ros-slam-mapping.jpg" alt="RViz displaying the occupancy-grid map created during the mobile robot SLAM experiment" loading="lazy"></a>
+                        <figcaption>2D occupancy-grid mapping result displayed in RViz.</figcaption>
+                      </figure>
                     </div>
                     <div class="column">
-                        <div class="content">
-                            <p><b>My Hobby</b></p>
-                            <p>A short description of your hobby or side interest.</p>
-                        </div>
+                      <h3 class="entry-title">2D LiDAR SLAM Mapping with ROS</h3>
+                      <p class="entry-meta project-skills"><strong>Skills:</strong> ROS, GMapping, RPLIDAR, RViz, SLAM</p>
+                      <p>A mobile robotics laboratory project using a Guarder platform equipped with a 2D RPLIDAR sensor to construct an occupancy-grid map of the experimental environment. The experiment applies simultaneous localization and mapping (SLAM) through the ROS GMapping package.</p>
+                      <ul>
+                        <li><strong>Platform setup:</strong> Connected to the onboard computer through NoMachine and started the ROS package for communication with the mobile base.</li>
+                        <li><strong>Mapping workflow:</strong> Launched GMapping and used a keyboard teleoperation node to move the robot through the environment while collecting laser scans.</li>
+                        <li><strong>Visualization:</strong> Inspected the developing map in RViz alongside the laser scan, coordinate transforms, and robot model.</li>
+                        <li><strong>Map export:</strong> Started the map-saving node after exploration and located the generated map files.</li>
+                      </ul>
+                      <details><summary>Experiment workflow and learning focus</summary>
+                        <p>The workflow brings together remote access, mobile-base communication, laser sensing, mapping, teleoperation, and map saving. It provides practical experience with launching ROS nodes and observing how robot motion and sensor observations contribute to a shared map.</p>
+                        <p>The image on the left shows the experimental mapping output in RViz, including the reconstructed free-space region and surrounding boundaries.</p>
+                      </details>
                     </div>
-                </article>
+                  </article>
+                </section>
 
-                <p><strong>Side projects:</strong></p>
+                <section aria-labelledby="Experience">
+                  <h2 id="Experience">Internships</h2>
+                  <article class="portfolio-entry">
+                    <h3 class="entry-title">Software Development Intern</h3>
+                    <p><strong>MRG (Nanjing) Semitech Co., Ltd.</strong><br>Software Development Department, R&amp;D Center<br><span class="entry-meta">July &ndash; October 2026</span></p>
+                    <p>Worked on device communication and control software for semiconductor equipment, connecting low-level command protocols with readable device states and operator tools.</p>
+                    <ul>
+                      <li>Developed and maintained RORZE and HIWIN LoadPort drivers using TCP and serial communication, including command transmission, response parsing, and status updates through a unified interface.</li>
+                      <li>Parsed GPIO states, RFID readings, and wafer mapping results; implemented event-triggered initialization, loading, and unloading logic and sequential queries for wafer thickness data.</li>
+                      <li>Refactored driver modules with TCP packet framing, exception handling, connection checks, and diagnostic logging; built lightweight interfaces for functional validation and debugging.</li>
+                      <li>Implemented TCP-based manipulator commands for homing, wafer pick-and-place, and motor enable/disable using teach-pendant-defined positions.</li>
+                    </ul>
+                  </article>
+                  <article class="portfolio-entry">
+                    <h3 class="entry-title">Computer Vision (Algorithm) Intern</h3>
+                    <p><strong>Nanjing Minguang Vision Intelligent Technology Co., Ltd.</strong><br><span class="entry-meta">January &ndash; February 2026</span></p>
+                    <p>Contributed to the industrial visual-recognition workflow from image acquisition and annotation to model iteration and validation under factory imaging conditions.</p>
+                    <ul>
+                      <li>Used Python for filtering, edge detection, threshold segmentation, and morphological processing. Preprocessing and model iteration helped improve the project's reported recognition accuracy from <strong>85% to 93%</strong>.</li>
+                      <li>Trained and optimized YOLOv8 models for industrial component detection and localization.</li>
+                      <li>Annotated approximately <strong>3,000 images</strong> covering metallic reflections, low light, and occlusion; contributed to annotation guidelines.</li>
+                      <li>Added <strong>800 negative-sample images</strong> based on early false positives to improve coverage of difficult cases.</li>
+                    </ul>
+                  </article>
+                </section>
 
-                <article class="columns">
-                    <div class="column is-3">
-                        <figure class="image">
-                            <img src="images/sideproject.png" alt="Side Project">
-                        </figure>
-                    </div>
-                    <div class="column">
-                        <div class="content">
-                            <p><b>Side Project Name</b></p>
-                            <p>A brief description — what it does, what tech you used, and what makes it fun.</p>
-                        </div>
-                    </div>
-                </article>
+                <section aria-labelledby="Misc">
+                  <h2 id="Misc">Misc.</h2>
+                  <div class="columns is-multiline">
+                    <article class="column is-half-tablet is-one-quarter-desktop">
+                      <figure class="project-figure misc-photo">
+                        <a href="images/misc-science-outreach.jpg" target="_blank" rel="noopener"><img src="images/misc-science-outreach.jpg" alt="Volunteering at a community environmental science outreach activity for children" loading="lazy" style="object-position: 65% bottom;"></a>
+                      </figure>
+                      <h3 class="entry-title">Science Outreach</h3>
+                      <p>I volunteered in science outreach activities for children in local communities, helping with hands-on science experiments and environmental education activities.</p>
+                    </article>
+                    <article class="column is-half-tablet is-one-quarter-desktop">
+                      <figure class="project-figure misc-photo">
+                        <a href="images/misc-photography.jpg" target="_blank" rel="noopener"><img src="images/misc-photography.jpg" alt="Taking photographs by the waterfront at sunset" loading="lazy"></a>
+                      </figure>
+                      <h3 class="entry-title">Photography</h3>
+                      <p>I head my college's student photography department, photographing a variety of campus events. I am also a photography enthusiast in my free time.</p>
+                    </article>
+                    <article class="column is-half-tablet is-one-quarter-desktop">
+                      <figure class="project-figure misc-photo">
+                        <a href="images/misc-orchestra.jpg" target="_blank" rel="noopener"><img src="images/misc-orchestra.jpg" alt="Performing with the university Chinese orchestra" loading="lazy"></a>
+                      </figure>
+                      <h3 class="entry-title">Chinese Orchestra</h3>
+                      <p>As a member of the university's Chinese orchestra, I represent the university in a range of performances.</p>
+                    </article>
+                    <article class="column is-half-tablet is-one-quarter-desktop">
+                      <figure class="project-figure misc-photo">
+                        <a href="images/misc-musicals.jpg" target="_blank" rel="noopener"><img src="images/misc-musicals.jpg" alt="Attending a musical theatre performance" loading="lazy"></a>
+                      </figure>
+                      <h3 class="entry-title">Musical Theatre</h3>
+                      <p>I am a musical theatre enthusiast, with a particular love for <em>Hamilton</em> and <em>Wicked</em>.</p>
+                    </article>
+                  </div>
+                </section>
 
             </div>
         </div>
@@ -373,65 +426,37 @@
 
     <!-- ==================== Footer ==================== -->
     <footer>
-      © 2026 Luhui Wang &nbsp;·&nbsp; Last update: <span id="lastUpdate"></span>
+      © 2026 Luhui Wang
     </footer>
   </section>
 
   <!-- ===== 全部 JavaScript（侧边栏高亮 + 日期） ===== -->
   <script>
-    // 自动填入当前月份和年份
-    document.getElementById('lastUpdate').textContent =
-      new Date().toLocaleString('en-US', { month: 'short', year: 'numeric' });
-
-    var $hashList = $('.menu-list a'), offsetList, maxScrollHeight;
-
-    $('#sidebar').on('click', 'a', function () { activate($(this)); });
-    $(window).on('resize', debounce(calculateBoundary, 300));
-    $(document).on('scroll', debounce(judgeScroll, 300));
-
-    calculateBoundary();
-    judgeScroll();
-
-    function calculateBoundary() {
-      offsetList = $hashList.map(function (idx, ele) {
-        return $(ele.hash).offset().top;
+    const navLinks = Array.from(document.querySelectorAll('#sidebar .menu-list a'));
+    const headings = navLinks.map(link => document.getElementById(link.hash.slice(1)));
+    function updateNavigation() {
+      let active = 0;
+      headings.forEach((heading, i) => {
+        if (heading.getBoundingClientRect().top <= 100) active = i;
       });
-      maxScrollHeight = $(document).height() - $(window).height();
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10) active = headings.length - 1;
+      navLinks.forEach((link, i) => {
+        link.classList.toggle('is-active', i === active);
+        if (i === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
     }
-
-    function judgeScroll() {
-      var tps = $("html").scrollTop() || $("body").scrollTop();
-      var len = offsetList.length;
-      if (tps >= maxScrollHeight - 10) {
-        activate($hashList.eq(len - 1));
-        return;
+    let scrollScheduled = false;
+    window.addEventListener('scroll', () => {
+      if (!scrollScheduled) {
+        scrollScheduled = true;
+        requestAnimationFrame(() => { updateNavigation(); scrollScheduled = false; });
       }
-      for (var i = 0; i < len; i++) {
-        if (tps + 50 < offsetList[i]) {
-          activate($hashList.eq(Math.max(0, i - 1)));
-          return;
-        }
-      }
-    }
-
-    function activate(ele) {
-      $hashList.removeClass('is-active');
-      ele.addClass('is-active');
-    }
-
-    function debounce(fn, delay) {
-      var timeout = null;
-      return function () {
-        var args = arguments;
-        var context = this;
-        if (!timeout) {
-          timeout = setTimeout(function () {
-            timeout = 0;
-            fn.apply(context, args);
-          }, delay);
-        }
-      };
-    }
+    }, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    window.addEventListener('load', updateNavigation);
+    document.querySelectorAll('details').forEach(item => item.addEventListener('toggle', updateNavigation));
+    updateNavigation();
   </script>
 
 </body>
