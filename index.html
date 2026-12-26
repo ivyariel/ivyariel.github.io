@@ -247,6 +247,37 @@
                 <section aria-labelledby="Research">
                   <h2 id="Research">Research</h2>
                   <article class="columns portfolio-entry">
+                    <div class="column is-4">
+                      <figure class="project-figure">
+                        <video muted controls playsinline preload="metadata" width="1440" height="960" aria-label="Four synchronized views of 18 tracked crocodile landmarks" style="display: block; width: 100%; height: auto; border-radius: 3px;">
+                          <source src="videos/crocodile-tracking.mp4" type="video/mp4">
+                          <a href="videos/crocodile-tracking.mp4">Watch the four-camera tracking video.</a>
+                        </video>
+                        <figcaption>Tracking 18 body landmarks across four synchronized camera views. <a href="videos/crocodile-tracking.mp4" target="_blank" rel="noopener">View larger</a></figcaption>
+                      </figure>
+                      <figure class="project-figure">
+                        <video muted controls playsinline preload="metadata" width="960" height="606" aria-label="Crocodile skeletal motion replay in Webots" style="display: block; width: 100%; height: auto; border-radius: 3px;">
+                          <source src="videos/crocodile-webots.mp4" type="video/mp4">
+                          <a href="videos/crocodile-webots.mp4">Watch the Webots replay.</a>
+                        </video>
+                        <figcaption>3D skeletal motion reconstructed from the tracked landmarks and replayed in Webots at the original recording speed.</figcaption>
+                      </figure>
+                    </div>
+                    <div class="column">
+                      <h3 class="entry-title">3D Reconstruction of Crocodile Locomotion for Biomimetic Robotics</h3>
+                      <p class="entry-meta">Undergraduate Thesis &middot; Hohai University</p>
+                      <p class="entry-meta project-skills"><strong>Skills:</strong> Python, DeepLabCut, Multi-View Geometry, Webots</p>
+                      <p>How does a crocodile coordinate its limbs, trunk, and tail as it walks? I reconstructed the motion of 18 body landmarks from four synchronized cameras recording at 250 frames per second. I then replayed the trajectories on a skeletal model in Webots to study gait patterns for a biomimetic robot.</p>
+                      <ul>
+                        <li><strong>Marker tracking:</strong> When limbs overlapped, some high-confidence DeepLabCut predictions missed the reflective markers. I refined each estimate using the center of the nearby bright spot and the marker&rsquo;s motion across frames.</li>
+                        <li><strong>3D reconstruction:</strong> I checked whether the camera views agreed on each marker&rsquo;s position, then selected and weighted the views for direct linear transformation (DLT) reconstruction.</li>
+                      </ul>
+                      <details><summary>Trajectory coverage and gap filling</summary>
+                        <p>On the test sequence, I reconstructed <strong>97.29%</strong> of the expected 3D marker positions directly from the camera views. Filling short gaps with shape-preserving cubic interpolation (PCHIP) brought trajectory completeness to <strong>99.27%</strong>.</p>
+                      </details>
+                    </div>
+                  </article>
+                  <article class="columns portfolio-entry">
                     <div class="column is-4"><figure class="project-figure"><a href="images/particle-instrument.jpg" target="_blank" rel="noopener"><img src="images/particle-instrument.jpg" alt="Prototype of the microfluidic particle analysis instrument" loading="lazy"></a><figcaption>Instrument prototype and internal modules.</figcaption></figure></div>
                     <div class="column">
                       <h3 class="entry-title">High-Throughput Particle Separation and Online Image Recognition Instrument</h3>
@@ -364,23 +395,22 @@
                   <article class="portfolio-entry">
                     <h3 class="entry-title">Software Development Intern</h3>
                     <p><strong>MRG (Nanjing) Semitech Co., Ltd.</strong><br>Software Development Department, R&amp;D Center<br><span class="entry-meta">July &ndash; October 2026</span></p>
-                    <p>Worked on device communication and control software for semiconductor equipment, connecting low-level command protocols with readable device states and operator tools.</p>
+                    <p>I developed C# software to control wafer-handling equipment and built tools to test load ports and a robotic manipulator.</p>
                     <ul>
-                      <li>Developed and maintained RORZE and HIWIN LoadPort drivers using TCP and serial communication, including command transmission, response parsing, and status updates through a unified interface.</li>
-                      <li>Parsed GPIO states, RFID readings, and wafer mapping results; implemented event-triggered initialization, loading, and unloading logic and sequential queries for wafer thickness data.</li>
-                      <li>Refactored driver modules with TCP packet framing, exception handling, connection checks, and diagnostic logging; built lightweight interfaces for functional validation and debugging.</li>
-                      <li>Implemented TCP-based manipulator commands for homing, wafer pick-and-place, and motor enable/disable using teach-pendant-defined positions.</li>
+                      <li><strong>Driver design.</strong> I designed a common interface for RORZE and HIWIN load ports over TCP and serial connections. Separate classes handle each vendor&rsquo;s commands, making it easier to add support for other brands.</li>
+                      <li><strong>Device control.</strong> I decoded GPIO states, RFID readings, and wafer maps into readable status updates. I also implemented event-driven initialization, loading, and unloading, along with sequential queries for wafer thickness.</li>
+                      <li><strong>Communication and testing.</strong> I added thread synchronization, timeout and exception handling, and diagnostic logging to the drivers. I built a lightweight interface to test commands and inspect device responses.</li>
+                      <li><strong>Robot control.</strong> I programmed the manipulator over TCP and built a control panel to test homing, motor activation and deactivation, and wafer transfers between positions set with a teach pendant.</li>
                     </ul>
                   </article>
                   <article class="portfolio-entry">
-                    <h3 class="entry-title">Computer Vision (Algorithm) Intern</h3>
+                    <h3 class="entry-title">Computer Vision Algorithm Intern</h3>
                     <p><strong>Nanjing Minguang Vision Intelligent Technology Co., Ltd.</strong><br><span class="entry-meta">January &ndash; February 2026</span></p>
-                    <p>Contributed to the industrial visual-recognition workflow from image acquisition and annotation to model iteration and validation under factory imaging conditions.</p>
+                    <p>I trained YOLOv8 models in PyTorch to detect industrial components. Tuning the learning rate, batch size, and input resolution improved detection accuracy from <strong>85% to 93%</strong>.</p>
                     <ul>
-                      <li>Used Python for filtering, edge detection, threshold segmentation, and morphological processing. Preprocessing and model iteration helped improve the project's reported recognition accuracy from <strong>85% to 93%</strong>.</li>
-                      <li>Trained and optimized YOLOv8 models for industrial component detection and localization.</li>
-                      <li>Annotated approximately <strong>3,000 images</strong> covering metallic reflections, low light, and occlusion; contributed to annotation guidelines.</li>
-                      <li>Added <strong>800 negative-sample images</strong> based on early false positives to improve coverage of difficult cases.</li>
+                      <li><strong>Image preprocessing.</strong> I used spatial filters in Python to reduce noise, then applied morphological opening and closing to remove isolated artifacts and fill gaps in segmented components.</li>
+                      <li><strong>False positives.</strong> I traced recurring false detections to reflections on metal surfaces and background structures that resembled components. I added <strong>800 hard negatives</strong> to the training set to help the model distinguish these patterns from actual parts.</li>
+                      <li><strong>Error analysis.</strong> I used precision&ndash;recall curves and confusion matrices to identify recurring errors. I adjusted confidence and non-maximum suppression (NMS) thresholds to reduce duplicate detections and missed parts under partial occlusion.</li>
                     </ul>
                   </article>
                 </section>
